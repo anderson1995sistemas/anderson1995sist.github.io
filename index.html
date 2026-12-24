@@ -1,0 +1,1224 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#071922" />
+    <title>Navidad Mágica | Un regalo para ti</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap");
+      :root {
+        --gold: #f6d89c;
+        --white: #fff9ef;
+        --green: #b8e8d2;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #06151c;
+        color: var(--white);
+        font-family: "DM Sans", system-ui, sans-serif;
+        overflow-x: hidden;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      button:focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 4px;
+      }
+      .scene {
+        position: relative;
+        isolation: isolate;
+        min-height: 100svh;
+        overflow: hidden;
+        background: radial-gradient(
+          ellipse at 50% 100%,
+          #155046 0%,
+          #0b2932 43%,
+          #06141f 90%
+        );
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 30px 18px 55px;
+      }
+      .aurora {
+        position: absolute;
+        z-index: -2;
+        inset: -50%;
+        background: conic-gradient(
+          from 25deg,
+          transparent,
+          #3d8c7955,
+          transparent,
+          #b08d4e33,
+          transparent,
+          #2a7d8c55,
+          transparent
+        );
+        filter: blur(90px);
+        animation: spin 32s linear infinite;
+      }
+      .moon {
+        position: absolute;
+        top: 80px;
+        right: 9%;
+        width: 85px;
+        height: 85px;
+        border-radius: 50%;
+        background: #fff3c9;
+        box-shadow:
+          0 0 50px #f6d99b70,
+          0 0 130px #e6c77b30;
+        opacity: 0.7;
+      }
+      .sky {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+      }
+      .star {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: #fff7dc;
+        border-radius: 50%;
+        box-shadow: 0 0 10px #fff;
+        animation: blink var(--dur) ease-in-out infinite alternate;
+      }
+      .snowflake {
+        position: absolute;
+        top: -20px;
+        color: #f2fcff;
+        opacity: 0.8;
+        animation: snowfall var(--dur) linear forwards;
+      }
+      .shoot {
+        position: absolute;
+        top: var(--top);
+        left: -20%;
+        width: 90px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #fbe9b5);
+        transform: rotate(-20deg);
+        opacity: 0;
+        animation: shoot 9s linear infinite;
+        animation-delay: var(--delay);
+      }
+      .nav {
+        width: min(100%, 1100px);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        z-index: 2;
+      }
+      .brand {
+        font-size: 12px;
+        letter-spacing: 0.22em;
+        color: var(--gold);
+        font-weight: 700;
+      }
+      .nav button {
+        border: 1px solid #ffffff40;
+        background: #ffffff12;
+        color: #fff;
+        border-radius: 99px;
+        padding: 10px 15px;
+        backdrop-filter: blur(10px);
+      }
+      .hero {
+        position: relative;
+        width: min(100%, 1080px);
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: center;
+        gap: 24px;
+        flex: 1;
+        z-index: 1;
+      }
+      .copy {
+        padding: 50px 0;
+        animation: enter 1s both;
+      }
+      .eyebrow {
+        display: inline-block;
+        padding: 10px 16px;
+        border: 1px solid #edcf9477;
+        border-radius: 99px;
+        color: var(--gold);
+        font-size: 11px;
+        letter-spacing: 0.2em;
+        background: #ffffff0b;
+        text-transform: uppercase;
+      }
+      h1 {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: clamp(3.7rem, 7.5vw, 6.9rem);
+        letter-spacing: -0.055em;
+        line-height: 1.03;
+        margin: 25px 0;
+      }
+      h1 span {
+        display: block;
+        background: linear-gradient(120deg, #fff7e3, #f4ca76, #fff8e8);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+      }
+      .desc {
+        color: #d2e5dd;
+        line-height: 1.85;
+        max-width: 520px;
+        font-size: clamp(15px, 1.7vw, 18px);
+      }
+      .buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 30px;
+      }
+      .btn {
+        border-radius: 99px;
+        padding: 15px 24px;
+        border: 1px solid #ffffff3b;
+        min-height: 52px;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .btn:hover {
+        transform: translateY(-4px);
+      }
+      .primary {
+        background: linear-gradient(120deg, #ffe9b6, #d9aa5b);
+        color: #20332d;
+        font-weight: 700;
+        box-shadow: 0 12px 35px #e7bc6a3b;
+      }
+      .outline {
+        background: #ffffff12;
+        color: white;
+        backdrop-filter: blur(10px);
+      }
+      .micro {
+        font-size: 12px;
+        color: #a7c7bb;
+        margin-top: 22px;
+      }
+      .art {
+        height: 520px;
+        display: grid;
+        place-items: center;
+        position: relative;
+        animation: enter 1.3s both;
+      }
+      .halo {
+        position: absolute;
+        width: 390px;
+        height: 390px;
+        max-width: 100%;
+        border: 1px solid #e5d49b33;
+        border-radius: 50%;
+        box-shadow:
+          0 0 90px #3ba88b22,
+          inset 0 0 70px #e6cc7b0b;
+        animation: breathe 5s ease-in-out infinite;
+      }
+      .halo:before,
+      .halo:after {
+        content: "";
+        position: absolute;
+        inset: 32px;
+        border: 1px dashed #d8c58b44;
+        border-radius: 50%;
+        animation: spin 45s linear infinite;
+      }
+      .halo:after {
+        inset: 70px;
+        border-style: solid;
+        animation-direction: reverse;
+      }
+      .tree {
+        position: relative;
+        width: 290px;
+        height: 420px;
+        filter: drop-shadow(0 15px 35px #0007);
+        animation: float 5s ease-in-out infinite;
+      }
+      .tree .layer {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        clip-path: polygon(50% 0, 0 100%, 100% 100%);
+        background: linear-gradient(115deg, #2e9270, #105a4b 55%, #093e37);
+        border-radius: 8px;
+      }
+      .layer.a {
+        top: 64px;
+        width: 150px;
+        height: 140px;
+      }
+      .layer.b {
+        top: 125px;
+        width: 215px;
+        height: 175px;
+      }
+      .layer.c {
+        top: 210px;
+        width: 280px;
+        height: 185px;
+      }
+      .trunk {
+        position: absolute;
+        width: 36px;
+        height: 48px;
+        background: linear-gradient(90deg, #67432e, #a66a3d, #573222);
+        bottom: 0;
+        left: 127px;
+        border-radius: 4px;
+      }
+      .treestar {
+        position: absolute;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 55px;
+        color: #ffe3a1;
+        text-shadow:
+          0 0 20px #ffdf89,
+          0 0 55px #e7c367;
+        z-index: 3;
+        animation: blink 2s ease-in-out infinite alternate;
+      }
+      .lights {
+        position: absolute;
+        inset: 0;
+        z-index: 4;
+        pointer-events: none;
+      }
+      .bulb {
+        position: absolute;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--c);
+        box-shadow: 0 0 9px 3px var(--c);
+        animation: blink var(--d) ease-in-out infinite alternate;
+      }
+      .gift {
+        position: absolute;
+        bottom: 25px;
+        right: 5%;
+        font-size: 68px;
+        filter: drop-shadow(0 8px 15px #0007);
+        animation: wiggle 4s ease-in-out infinite;
+      }
+      .floor {
+        position: absolute;
+        bottom: 40px;
+        width: 80%;
+        height: 35px;
+        border-radius: 50%;
+        background: #74c3a32a;
+        filter: blur(18px);
+      }
+      .foot {
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        color: #9fbcb2;
+        text-align: center;
+        z-index: 2;
+      }
+      .overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 30;
+        background: #031118dc;
+        backdrop-filter: blur(15px);
+        display: grid;
+        place-items: center;
+        padding: 18px;
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.35s;
+      }
+      .overlay.show {
+        opacity: 1;
+        visibility: visible;
+      }
+      .letter {
+        width: min(100%, 510px);
+        position: relative;
+        border-radius: 25px;
+        padding: 48px 30px 35px;
+        text-align: center;
+        background: linear-gradient(145deg, #1c4c41, #0b2832);
+        border: 1px solid #f2d58d77;
+        box-shadow: 0 30px 100px #0009;
+        transform: scale(0.88) translateY(25px);
+        transition: transform 0.45s;
+      }
+      .show .letter {
+        transform: none;
+      }
+      .letter .emoji {
+        font-size: 60px;
+      }
+      .letter h2 {
+        font:
+          700 clamp(32px, 6vw, 46px) "Playfair Display",
+          Georgia,
+          serif;
+        color: var(--gold);
+        margin: 12px 0;
+      }
+      .letter p {
+        line-height: 1.85;
+        color: #e5efe8;
+      }
+      .signature {
+        color: var(--gold) !important;
+        font-weight: 700;
+      }
+      .x {
+        position: absolute;
+        right: 14px;
+        top: 10px;
+        background: transparent;
+        border: 0;
+        color: white;
+        font-size: 30px;
+        padding: 5px 12px;
+      }
+      .confetti {
+        position: fixed;
+        top: -30px;
+        width: 9px;
+        height: 15px;
+        z-index: 40;
+        pointer-events: none;
+        animation: drop var(--dur) linear forwards;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes blink {
+        from {
+          opacity: 0.3;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes snowfall {
+        to {
+          transform: translate(var(--drift), 110vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+      @keyframes shoot {
+        8% {
+          opacity: 1;
+        }
+        24% {
+          opacity: 0;
+          transform: translate(110vw, 38vh) rotate(-20deg);
+        }
+        100% {
+          opacity: 0;
+          transform: translate(110vw, 38vh) rotate(-20deg);
+        }
+      }
+      @keyframes float {
+        50% {
+          transform: translateY(-14px);
+        }
+      }
+      @keyframes breathe {
+        50% {
+          transform: scale(1.07);
+          opacity: 0.6;
+        }
+      }
+      @keyframes wiggle {
+        0%,
+        85%,
+        100% {
+          transform: rotate(0);
+        }
+        90% {
+          transform: rotate(-12deg);
+        }
+        95% {
+          transform: rotate(12deg);
+        }
+      }
+      @keyframes enter {
+        from {
+          opacity: 0;
+          transform: translateY(25px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes drop {
+        to {
+          transform: translate(var(--dx), 110vh) rotate(800deg);
+          opacity: 0;
+        }
+      }
+      @media (max-width: 780px) {
+        .hero {
+          grid-template-columns: 1fr;
+          text-align: center;
+          gap: 0;
+        }
+        .copy {
+          padding: 45px 0 0;
+        }
+        .desc {
+          margin: auto;
+        }
+        .buttons {
+          justify-content: center;
+        }
+        .art {
+          height: 440px;
+        }
+        .tree {
+          transform: scale(0.86);
+        }
+        .halo {
+          width: 340px;
+          height: 340px;
+        }
+        .moon {
+          width: 55px;
+          height: 55px;
+          top: 120px;
+        }
+        .gift {
+          right: 14%;
+        }
+      }
+      @media (max-width: 420px) {
+        .art {
+          height: 390px;
+        }
+        .tree {
+          scale: 0.82;
+        }
+        .halo {
+          width: 290px;
+          height: 290px;
+        }
+        .buttons .btn {
+          width: 100%;
+        }
+        .brand {
+          font-size: 10px;
+        }
+        .nav button {
+          font-size: 12px;
+        }
+        .gift {
+          font-size: 50px;
+          right: 3%;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+
+      /* Experiencia cinematográfica */
+      .cinema-intro {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: radial-gradient(circle at center, #183f42, #030b12 78%);
+        display: grid;
+        place-items: center;
+        text-align: center;
+        padding: 24px;
+        transition:
+          opacity 0.9s,
+          visibility 0.9s;
+      }
+      .cinema-intro.gone {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .intro-box {
+        max-width: 580px;
+        animation: enter 1.2s both;
+      }
+      .intro-kicker {
+        letter-spacing: 0.32em;
+        color: #e8c98b;
+        font-size: 12px;
+      }
+      .intro-box h2 {
+        font:
+          700 clamp(40px, 8vw, 76px)/1.1 "Playfair Display",
+          Georgia,
+          serif;
+        color: #ffe3a6;
+        margin: 20px 0;
+      }
+      .intro-box p {
+        color: #d5e6de;
+        line-height: 1.7;
+      }
+      .intro-box button {
+        margin-top: 24px;
+      }
+      .santa {
+        position: absolute;
+        top: 16%;
+        left: -320px;
+        z-index: 2;
+        white-space: nowrap;
+        font-size: clamp(42px, 7vw, 78px);
+        filter: drop-shadow(0 0 14px #ffdf9a77);
+        pointer-events: none;
+        animation: santa-flight 22s linear infinite;
+        animation-delay: 4s;
+      }
+      .santa span {
+        display: inline-block;
+        transform: scaleX(-1);
+      }
+      .cinema-beam {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(
+          110deg,
+          transparent 30%,
+          #fff9d30b 48%,
+          transparent 60%
+        );
+        animation: beam 10s ease-in-out infinite;
+        z-index: 0;
+      }
+      .gift-box {
+        position: absolute;
+        bottom: 25px;
+        right: 4%;
+        width: 94px;
+        height: 84px;
+        z-index: 5;
+        cursor: pointer;
+        filter: drop-shadow(0 12px 16px #0008);
+        animation: wiggle 4s ease-in-out infinite;
+        border: 0;
+        background: none;
+      }
+      .gift-base {
+        position: absolute;
+        bottom: 0;
+        left: 12px;
+        width: 70px;
+        height: 58px;
+        background: linear-gradient(125deg, #b42e45, #751a35);
+        border-radius: 5px;
+      }
+      .gift-base:before {
+        content: "";
+        position: absolute;
+        left: 29px;
+        width: 13px;
+        height: 100%;
+        background: #f6d68d;
+      }
+      .gift-lid {
+        position: absolute;
+        top: 12px;
+        left: 5px;
+        width: 84px;
+        height: 20px;
+        border-radius: 4px;
+        background: linear-gradient(120deg, #df5470, #a12b4a);
+        transform-origin: 15% 80%;
+        transition: transform 0.8s;
+      }
+      .gift-lid:before {
+        content: "🎀";
+        position: absolute;
+        top: -25px;
+        left: 28px;
+        font-size: 30px;
+      }
+      .gift-box.opened .gift-lid {
+        transform: translate(-20px, -65px) rotate(-25deg);
+      }
+      .gift-spark {
+        position: absolute;
+        left: 42px;
+        top: 0;
+        font-size: 25px;
+        opacity: 0;
+        transition: opacity 0.4s;
+      }
+      .gift-box.opened .gift-spark {
+        opacity: 1;
+        animation: float 1s ease-in-out infinite;
+      }
+      .cinema-caption {
+        position: absolute;
+        left: 50%;
+        bottom: 65px;
+        transform: translateX(-50%);
+        font-size: 11px;
+        letter-spacing: 0.15em;
+        color: #f6dcaa;
+        opacity: 0.8;
+        white-space: nowrap;
+      }
+      @keyframes santa-flight {
+        0% {
+          left: -320px;
+          transform: translateY(20px);
+        }
+        50% {
+          transform: translateY(-35px);
+        }
+        100% {
+          left: 110%;
+          transform: translateY(15px);
+        }
+      }
+      @keyframes beam {
+        50% {
+          transform: translateX(15%);
+        }
+      }
+      @media (max-width: 780px) {
+        .santa {
+          top: 9%;
+          font-size: 48px;
+        }
+        .cinema-caption {
+          bottom: 36px;
+        }
+        .gift-box {
+          right: 8%;
+          bottom: 22px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cinema-intro {
+          transition: none;
+        }
+        .santa {
+          display: none;
+        }
+      }
+
+      /* Ajustes responsive para escritorio, tablet y celular */
+      .scene {
+        min-height: 100svh;
+      }
+      .hero {
+        min-width: 0;
+      }
+      .copy,
+      .art {
+        min-width: 0;
+      }
+      .copy h1 {
+        overflow-wrap: break-word;
+      }
+      .buttons .btn {
+        max-width: 100%;
+      }
+      @media (min-width: 1100px) {
+        .hero {
+          max-width: 1160px;
+          gap: 45px;
+        }
+        .art {
+          height: 570px;
+        }
+        .copy {
+          padding-left: 20px;
+        }
+      }
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+        .copy {
+          text-align: center;
+          padding: 48px 12px 0;
+        }
+        .desc {
+          margin-left: auto;
+          margin-right: auto;
+        }
+        .buttons {
+          justify-content: center;
+        }
+        .art {
+          height: 440px;
+        }
+        .scene {
+          padding-bottom: 75px;
+        }
+        .cinema-caption {
+          bottom: 43px;
+        }
+        .foot {
+          margin-top: 12px;
+        }
+      }
+      @media (max-width: 600px) {
+        .scene {
+          padding: 18px 14px 60px;
+        }
+        .nav {
+          align-items: center;
+        }
+        .nav button {
+          padding: 9px 12px;
+          white-space: nowrap;
+        }
+        .brand {
+          font-size: 10px;
+          letter-spacing: 0.1em;
+        }
+        .copy {
+          padding: 58px 0 0;
+        }
+        .copy h1 {
+          font-size: clamp(3.05rem, 12vw, 4.6rem);
+          line-height: 1.08;
+          margin: 20px 0;
+        }
+        .eyebrow {
+          font-size: 10px;
+          letter-spacing: 0.08em;
+          padding: 9px 12px;
+        }
+        .desc {
+          font-size: 15px;
+          line-height: 1.7;
+        }
+        .buttons {
+          display: grid;
+          grid-template-columns: 1fr;
+          width: min(100%, 340px);
+          margin: 25px auto 0;
+        }
+        .buttons .btn {
+          width: 100%;
+        }
+        .art {
+          height: 350px;
+          width: 100%;
+        }
+        .tree {
+          scale: 0.76;
+          animation: float 5s ease-in-out infinite;
+        }
+        .halo {
+          width: 270px;
+          height: 270px;
+        }
+        .gift-box {
+          right: 5%;
+          bottom: 18px;
+          scale: 0.85;
+        }
+        .moon {
+          top: 80px;
+          right: 7%;
+          width: 45px;
+          height: 45px;
+        }
+        .cinema-caption {
+          position: static;
+          transform: none;
+          margin: 5px 0 12px;
+          white-space: normal;
+          text-align: center;
+        }
+        .foot {
+          font-size: 9px;
+          letter-spacing: 0.09em;
+        }
+        .santa {
+          top: 11%;
+          font-size: 40px;
+        }
+        .intro-box h2 {
+          font-size: clamp(38px, 10vw, 58px);
+        }
+      }
+      @media (max-width: 360px) {
+        .tree {
+          scale: 0.68;
+        }
+        .art {
+          height: 320px;
+        }
+        .halo {
+          width: 240px;
+          height: 240px;
+        }
+        .brand {
+          font-size: 9px;
+        }
+        .nav button {
+          font-size: 11px;
+        }
+        .copy h1 {
+          font-size: 3rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      class="cinema-intro"
+      id="cinema-intro"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="intro-title"
+    >
+      <div class="intro-box">
+        <div class="intro-kicker">✦ UNA EXPERIENCIA ESPECIAL ✦</div>
+        <h2 id="intro-title">La magia está por comenzar</h2>
+        <p>
+          Una pequeña historia de Navidad, creada para recordar lo más
+          importante: el amor, la ilusión y las personas que iluminan nuestra
+          vida.
+        </p>
+        <button type="button" class="btn primary" id="start-cinema">
+          ✨ Entrar a la Navidad
+        </button>
+      </div>
+    </div>
+    <main class="scene">
+      <div class="cinema-beam" aria-hidden="true"></div>
+      <div class="santa" aria-hidden="true"><span>🛷🎅</span> ✨</div>
+      <div class="aurora" aria-hidden="true"></div>
+      <div class="moon" aria-hidden="true"></div>
+      <div class="sky" id="sky" aria-hidden="true"></div>
+      <header class="nav">
+        <div class="brand">✦ NAVIDAD MÁGICA</div>
+        <button type="button" id="music" aria-pressed="false">
+          ♫ Activar villancico
+        </button>
+      </header>
+      <section class="hero">
+        <div class="copy">
+          <div class="eyebrow">✧ Un mensaje hecho con el corazón ✧</div>
+          <h1>Que la magia <span>te encuentre.</span></h1>
+          <p class="desc">
+            En esta Navidad, que cada luz te recuerde una esperanza, cada abrazo
+            sea un refugio y cada pequeño instante se convierta en un recuerdo
+            inolvidable.
+          </p>
+          <div class="buttons">
+            <button class="btn primary" type="button" id="surprise">
+              🎁 Descubre tu regalo</button
+            ><span id="share" hidden aria-hidden="true"></span>
+          </div>
+          <p class="micro">✨ Toca el regalo y deja que ocurra la magia</p>
+        </div>
+        <div class="art" aria-label="Árbol de Navidad iluminado">
+          <div class="halo"></div>
+          <div class="floor"></div>
+          <div class="tree">
+            <div class="trunk"></div>
+            <div class="layer c"></div>
+            <div class="layer b"></div>
+            <div class="layer a"></div>
+            <div class="treestar">★</div>
+            <div class="lights" id="lights"></div>
+          </div>
+          <button
+            type="button"
+            class="gift-box"
+            id="gift-box"
+            aria-label="Abrir regalo animado"
+          >
+            <span class="gift-base"></span><span class="gift-lid"></span
+            ><span class="gift-spark">✨</span>
+          </button>
+        </div>
+      </section>
+      <div class="cinema-caption">✧ UNA HISTORIA HECHA CON CARIÑO ✧</div>
+      <footer class="foot">HECHO CON AMOR · FELIZ NAVIDAD ✨</footer>
+    </main>
+    <div
+      class="overlay"
+      id="overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-labelledby="title"
+    >
+      <div class="letter">
+        <button class="x" id="close" type="button" aria-label="Cerrar">
+          ×
+        </button>
+        <div class="emoji">💌</div>
+        <h2 id="title">Mi deseo para ti</h2>
+        <p>
+          Que la paz encuentre un lugar en tu hogar, que el amor te rodee de
+          personas especiales y que nunca pierdas la ilusión de soñar.
+        </p>
+        <p>Gracias por ser parte de los momentos que hacen hermosa la vida.</p>
+        <p class="signature">¡Feliz Navidad y un abrazo enorme! 🎄</p>
+      </div>
+    </div>
+    <script>
+      (() => {
+        "use strict";
+        const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches,
+          sky = document.getElementById("sky"),
+          lights = document.getElementById("lights"),
+          overlay = document.getElementById("overlay"),
+          open = document.getElementById("surprise"),
+          close = document.getElementById("close"),
+          share = document.getElementById("share"),
+          music = document.getElementById("music");
+        let prev,
+          ctx,
+          timer,
+          playing = false,
+          step = 0;
+        for (let i = 0; i < 85; i++) {
+          let s = document.createElement("i");
+          s.className = "star";
+          s.style.left = Math.random() * 100 + "%";
+          s.style.top = Math.random() * 80 + "%";
+          s.style.setProperty("--dur", 1 + Math.random() * 4 + "s");
+          s.style.animationDelay = -Math.random() * 5 + "s";
+          sky.append(s);
+        }
+        if (!reduced) {
+          for (let i = 0; i < 3; i++) {
+            let s = document.createElement("i");
+            s.className = "shoot";
+            s.style.setProperty("--top", 12 + i * 20 + "%");
+            s.style.setProperty("--delay", i * 3 + "s");
+            sky.append(s);
+          }
+          setInterval(() => {
+            if (document.hidden) return;
+            let s = document.createElement("span");
+            s.className = "snowflake";
+            s.textContent = Math.random() > 0.6 ? "❄" : "·";
+            s.style.left = Math.random() * 100 + "%";
+            s.style.fontSize = 8 + Math.random() * 15 + "px";
+            s.style.setProperty("--dur", 6 + Math.random() * 7 + "s");
+            s.style.setProperty("--drift", Math.random() * 180 - 90 + "px");
+            sky.append(s);
+            s.addEventListener("animationend", () => s.remove(), {
+              once: true,
+            });
+          }, 230);
+        }
+        const bulbs = [
+          [50, 29],
+          [41, 40],
+          [57, 44],
+          [35, 55],
+          [49, 53],
+          [64, 59],
+          [29, 72],
+          [43, 70],
+          [58, 73],
+          [73, 78],
+          [36, 85],
+          [52, 88],
+          [64, 88],
+        ];
+        bulbs.forEach(([x, y], i) => {
+          let b = document.createElement("i");
+          b.className = "bulb";
+          b.style.left = x + "%";
+          b.style.top = y + "%";
+          b.style.setProperty(
+            "--c",
+            ["#ffe28e", "#ff9996", "#8cf1e0", "#d9c2ff"][i % 4],
+          );
+          b.style.setProperty("--d", 1 + Math.random() * 2 + "s");
+          b.style.animationDelay = -Math.random() * 3 + "s";
+          lights.append(b);
+        });
+        function burst() {
+          if (reduced) return;
+          for (let i = 0; i < 90; i++) {
+            let c = document.createElement("i");
+            c.className = "confetti";
+            c.style.left = Math.random() * 100 + "%";
+            c.style.background = ["#f9dc9d", "#8fe2bd", "#e68e92", "#fff"][
+              i % 4
+            ];
+            c.style.setProperty("--dur", 2 + Math.random() * 3 + "s");
+            c.style.setProperty("--dx", Math.random() * 400 - 200 + "px");
+            c.style.animationDelay = Math.random() * 0.7 + "s";
+            document.body.append(c);
+            c.addEventListener("animationend", () => c.remove(), {
+              once: true,
+            });
+          }
+        }
+        function show() {
+          prev = document.activeElement;
+          overlay.classList.add("show");
+          overlay.setAttribute("aria-hidden", "false");
+          close.focus();
+          burst();
+        }
+        function hide() {
+          overlay.classList.remove("show");
+          overlay.setAttribute("aria-hidden", "true");
+          prev?.focus();
+        }
+        open.addEventListener("click", show);
+        close.addEventListener("click", hide);
+        overlay.addEventListener("click", (e) => {
+          if (e.target === overlay) hide();
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && overlay.classList.contains("show")) hide();
+          if (e.key === "Tab" && overlay.classList.contains("show")) {
+            e.preventDefault();
+            close.focus();
+          }
+        });
+        share.addEventListener("click", async () => {
+          let text = "🎄 ¡Feliz Navidad! Te comparto este deseo especial ✨",
+            url = location.protocol.startsWith("http") ? location.href : "";
+          try {
+            if (navigator.share)
+              await navigator.share({
+                title: "Navidad Mágica",
+                text,
+                url: url || undefined,
+              });
+            else if (navigator.clipboard && url) {
+              await navigator.clipboard.writeText(text + " " + url);
+              share.textContent = "✓ Enlace copiado";
+              setTimeout(
+                () => (share.textContent = "↗ Compartir alegría"),
+                2200,
+              );
+            } else {
+              share.textContent = "💌 ¡Feliz Navidad!";
+              setTimeout(
+                () => (share.textContent = "↗ Compartir alegría"),
+                2200,
+              );
+            }
+          } catch (e) {
+            if (e.name !== "AbortError") share.textContent = "Intenta de nuevo";
+          }
+        });
+        const melody = [
+          329.63, 329.63, 329.63, 329.63, 329.63, 329.63, 329.63, 392, 261.63,
+          293.66, 329.63, 349.23, 349.23, 349.23, 349.23, 349.23, 329.63,
+          329.63, 329.63, 329.63, 293.66, 293.66, 329.63, 293.66, 392,
+        ];
+        function note(f) {
+          if (!ctx) return;
+          let o = ctx.createOscillator(),
+            g = ctx.createGain(),
+            t = ctx.currentTime;
+          o.type = "triangle";
+          o.frequency.value = f;
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(0.14, t + 0.04);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
+          o.connect(g);
+          g.connect(ctx.destination);
+          o.start(t);
+          o.stop(t + 0.34);
+        }
+        music.addEventListener("click", async () => {
+          if (playing) {
+            clearInterval(timer);
+            playing = false;
+            music.textContent = "♫ Activar villancico";
+            music.setAttribute("aria-pressed", "false");
+            return;
+          }
+          try {
+            ctx =
+              ctx || new (window.AudioContext || window.webkitAudioContext)();
+            await ctx.resume();
+            note(melody[step++ % melody.length]);
+            timer = setInterval(() => {
+              if (!document.hidden) note(melody[step++ % melody.length]);
+            }, 390);
+            playing = true;
+            music.textContent = "♫ Pausar villancico";
+            music.setAttribute("aria-pressed", "true");
+          } catch (e) {
+            music.textContent = "Audio no disponible";
+          }
+        });
+      })();
+    </script>
+    <script>
+      (() => {
+        const intro = document.getElementById("cinema-intro"),
+          start = document.getElementById("start-cinema"),
+          gift = document.getElementById("gift-box"),
+          surprise = document.getElementById("surprise"),
+          share = document.getElementById("share");
+        start.focus();
+        start.addEventListener("click", () => {
+          intro.classList.add("gone");
+          intro.setAttribute("aria-hidden", "true");
+          surprise.focus();
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Tab" && !intro.classList.contains("gone")) {
+            e.preventDefault();
+            start.focus();
+          }
+        });
+        gift.addEventListener("click", () => {
+          gift.classList.add("opened");
+          setTimeout(() => {
+            surprise.click();
+            setTimeout(() => gift.classList.remove("opened"), 1100);
+          }, 600);
+        });
+        // Reemplaza el comportamiento de compartir de la versión anterior por WhatsApp.
+        const replacement = share.cloneNode(true);
+        share.replaceWith(replacement);
+        replacement.addEventListener("click", () => {
+          const message =
+            "🎄✨ ¡Feliz Navidad! Te envío esta sorpresa hecha con cariño. " +
+            (location.protocol.startsWith("http") ? location.href : "");
+          const url = "https://wa.me/?text=" + encodeURIComponent(message);
+          window.open(url, "_blank", "noopener,noreferrer");
+        });
+      })();
+    </script>
+  </body>
+</html>
