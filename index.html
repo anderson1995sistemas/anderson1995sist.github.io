@@ -893,6 +893,86 @@
           font-size: 3rem;
         }
       }
+
+      /* Cuenta regresiva de estreno navideño */
+      .countdown-label {
+        margin-top: 28px;
+        font-size: 12px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #f3d9a5;
+      }
+      .countdown {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        margin: 14px auto 20px;
+        max-width: 490px;
+      }
+      .countdown > div {
+        padding: 16px 8px 12px;
+        background: #ffffff12;
+        border: 1px solid #f2dba54d;
+        border-radius: 16px;
+        backdrop-filter: blur(12px);
+      }
+      .countdown strong {
+        display: block;
+        font:
+          700 clamp(26px, 5vw, 43px) "DM Sans",
+          sans-serif;
+        color: #ffe2a5;
+        font-variant-numeric: tabular-nums;
+      }
+      .countdown span {
+        display: block;
+        margin-top: 4px;
+        font-size: 11px;
+        color: #e5e9dd;
+      }
+      .intro-box .btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+        box-shadow: none;
+        filter: grayscale(0.4);
+      }
+      .unlock-hint {
+        font-size: 12px !important;
+        color: #b7c9c0 !important;
+        max-width: 460px;
+        margin: 16px auto 0;
+      }
+      .cinema-intro {
+        overflow-y: auto;
+      }
+      .intro-box {
+        width: 100%;
+        padding: 20px 0;
+      }
+      @media (max-width: 420px) {
+        .countdown {
+          gap: 6px;
+        }
+        .countdown > div {
+          padding: 12px 3px;
+        }
+        .countdown strong {
+          font-size: 26px;
+        }
+        .countdown span {
+          font-size: 10px;
+        }
+        .intro-box h2 {
+          margin: 12px 0;
+          font-size: 36px;
+        }
+        .intro-box p {
+          font-size: 14px;
+        }
+        .intro-box .btn {
+          margin-top: 10px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -911,9 +991,27 @@
           importante: el amor, la ilusión y las personas que iluminan nuestra
           vida.
         </p>
-        <button type="button" class="btn primary" id="start-cinema">
-          ✨ Entrar a la Navidad
+        <div class="countdown-label" id="countdown-label">
+          Falta para Navidad en Ecuador
+        </div>
+        <div
+          class="countdown"
+          id="countdown"
+          role="timer"
+          aria-label="Cuenta regresiva para Navidad"
+        >
+          <div><strong id="days">00</strong><span>Días</span></div>
+          <div><strong id="hours">00</strong><span>Horas</span></div>
+          <div><strong id="minutes">00</strong><span>Minutos</span></div>
+          <div><strong id="seconds">00</strong><span>Segundos</span></div>
+        </div>
+        <button type="button" class="btn primary" id="start-cinema" disabled>
+          🔒 Disponible en Navidad
         </button>
+        <p class="unlock-hint" id="unlock-hint">
+          Se desbloquea el 25 de diciembre de 2026 a las 00:00 (hora de Ecuador
+          continental).
+        </p>
       </div>
     </div>
     <main class="scene">
@@ -1189,7 +1287,8 @@
           gift = document.getElementById("gift-box"),
           surprise = document.getElementById("surprise"),
           share = document.getElementById("share");
-        start.focus();
+        intro.setAttribute("tabindex", "-1");
+        intro.focus();
         start.addEventListener("click", () => {
           intro.classList.add("gone");
           intro.setAttribute("aria-hidden", "true");
@@ -1198,7 +1297,7 @@
         document.addEventListener("keydown", (e) => {
           if (e.key === "Tab" && !intro.classList.contains("gone")) {
             e.preventDefault();
-            start.focus();
+            (start.disabled ? intro : start).focus();
           }
         });
         gift.addEventListener("click", () => {
@@ -1220,5 +1319,48 @@
         });
       })();
     </script>
+    <script>
+      // Apertura programada: medianoche del 25 de diciembre de 2026 en Ecuador continental (UTC-05:00).
+      (() => {
+        "use strict";
+        const target = new Date("2026-12-25T00:00:00-05:00").getTime();
+        const btn = document.getElementById("start-cinema"),
+          label = document.getElementById("countdown-label"),
+          hint = document.getElementById("unlock-hint"),
+          counter = document.getElementById("countdown");
+        const els = ["days", "hours", "minutes", "seconds"].map((id) =>
+          document.getElementById(id),
+        );
+        const pad = (n) => String(n).padStart(2, "0");
+        function tick() {
+          const ms = Math.max(0, target - Date.now());
+          const total = Math.ceil(ms / 1000);
+          const days = Math.floor(total / 86400),
+            hours = Math.floor((total % 86400) / 3600),
+            minutes = Math.floor((total % 3600) / 60),
+            seconds = total % 60;
+          [days, hours, minutes, seconds].forEach(
+            (v, i) => (els[i].textContent = pad(v)),
+          );
+          if (ms === 0) {
+            btn.disabled = false;
+            btn.textContent = "✨ Entrar a la Navidad";
+            label.textContent = "🎄 ¡Llegó la Navidad!";
+            hint.textContent =
+              "La experiencia ya está disponible. ¡Feliz Navidad!";
+            counter.setAttribute("aria-label", "Cuenta regresiva finalizada");
+            clearInterval(interval);
+          } else {
+            btn.disabled = true;
+          }
+        }
+        let interval = setInterval(tick, 1000);
+        tick();
+        document.addEventListener("visibilitychange", () => {
+          if (!document.hidden) tick();
+        });
+      })();
+    </script>
   </body>
 </html>
+
